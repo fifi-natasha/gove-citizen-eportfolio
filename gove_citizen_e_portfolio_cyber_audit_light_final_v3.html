@@ -1,0 +1,1329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Group 6 Secure Programming e-Portfolio: GovE-Citizen Digital Identity and Public Services Portal.">
+  <title>GovE-Citizen | Secure Programming e-Portfolio</title>
+  <!-- Load Google Font: Inter for crisp modern legibility -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* ==========================================================================
+       CYBER-AUDIT LIGHT DESIGN TOKENS (Gaya 2)
+       ========================================================================== */
+    :root {
+      /* Dark Charcoal Header & Hero Palette */
+      --dark-bg: #18181B;
+      --dark-surface: #27272A;
+      --dark-border: #3F3F46;
+      --dark-text: #FAFAFA;
+      --dark-muted: #A1A1AA;
+
+      /* Light Body Palette (Warm Zinc) */
+      --bg-zinc: #F4F4F5;
+      --bg-white: #FFFFFF;
+      --text-primary: #18181B;
+      --text-muted: #52525B;
+      --text-subtle: #71717A;
+
+      /* Primary Brand: Technical Indigo */
+      --indigo: #4F46E5;
+      --indigo-hover: #4338CA;
+      --indigo-soft: #EEF2FF;
+      --indigo-border: #C7D2FE;
+
+      /* Semantic Status: Risk / Vulnerability (Red) */
+      --risk-red: #DC2626;
+      --risk-bg: #FEF2F2;
+      --risk-border: #FECACA;
+
+      /* Semantic Status: Secure / Remediation (Emerald Green) */
+      --secure-green: #059669;
+      --secure-dark: #065F46;
+      --secure-bg: #ECFDF5;
+      --secure-border: #A7F3D0;
+
+      /* Highlight Accent (Amber/Gold for Fifi's Flaw 05) */
+      --amber: #D97706;
+      --amber-soft: #FEF3C7;
+      --amber-border: #FDE68A;
+
+      /* Borders & Elevation */
+      --border-light: #E4E4E7;
+      --border-medium: #D4D4D8;
+      --shadow-sm: 0 1px 2px rgba(24, 24, 27, 0.05);
+      --shadow-md: 0 8px 20px -4px rgba(24, 24, 27, 0.07), 0 4px 8px -4px rgba(24, 24, 27, 0.04);
+      --shadow-hover: 0 18px 34px -8px rgba(24, 24, 27, 0.14), 0 6px 14px -4px rgba(79, 70, 229, 0.08);
+      --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-smooth: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* ==========================================================================
+       KEYFRAME ANIMATIONS
+       ========================================================================== */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes ambientPulse {
+      0%, 100% {
+        opacity: 0.75;
+        transform: scale(1) translate(0, 0);
+      }
+      50% {
+        opacity: 1;
+        transform: scale(1.06) translate(-12px, 8px);
+      }
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* ==========================================================================
+       BASE & RESET
+       ========================================================================== */
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+    body {
+      margin: 0;
+      color: var(--text-primary);
+      background-color: var(--bg-zinc);
+      font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    a { color: inherit; transition: all 0.28s var(--ease-spring); }
+
+    .container {
+      width: min(1120px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    /* ==========================================================================
+       DARK STICKY NAVIGATION BAR (#18181B)
+       ========================================================================== */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(24, 24, 27, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--dark-surface);
+      transition: background 0.3s ease, box-shadow 0.3s ease;
+    }
+    .nav {
+      min-height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .brand {
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: 0.04em;
+      text-decoration: none;
+      color: var(--dark-text);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+      transition: transform 0.28s var(--ease-spring), color 0.25s ease;
+    }
+    .brand:hover {
+      transform: translateX(2px);
+      color: #FFFFFF;
+    }
+    .brand span {
+      color: #818CF8;
+      background: rgba(79, 70, 229, 0.22);
+      border: 1px solid rgba(129, 140, 248, 0.35);
+      padding: 1px 7px;
+      border-radius: 6px;
+      transition: all 0.28s var(--ease-spring);
+    }
+    .brand:hover span {
+      background: var(--indigo);
+      color: #FFFFFF;
+      border-color: #A5B4FC;
+      box-shadow: 0 0 16px rgba(99, 102, 241, 0.65);
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .nav-links a {
+      position: relative;
+      color: var(--dark-muted);
+      font-size: 0.92rem;
+      font-weight: 500;
+      text-decoration: none;
+      padding: 7px 12px;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      bottom: 4px;
+      height: 2px;
+      border-radius: 2px;
+      background: linear-gradient(90deg, #818CF8, #34D399);
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform 0.3s var(--ease-spring);
+    }
+    .nav-links a:hover {
+      color: var(--dark-text);
+      background-color: rgba(63, 63, 70, 0.45);
+    }
+    .nav-links a:hover::after {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+
+    /* ==========================================================================
+       DARK CHARCOAL HERO SECTION (#18181B)
+       ========================================================================== */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 88px 0 82px;
+      background-color: var(--dark-bg);
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 36px 36px;
+      color: var(--dark-text);
+      border-bottom: 1px solid var(--dark-surface);
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: -120px;
+      right: -80px;
+      width: 560px;
+      height: 560px;
+      background: radial-gradient(circle, rgba(79, 70, 229, 0.28), transparent 68%);
+      pointer-events: none;
+      animation: ambientPulse 9s ease-in-out infinite;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      bottom: -140px;
+      left: -60px;
+      width: 480px;
+      height: 480px;
+      background: radial-gradient(circle, rgba(5, 150, 105, 0.18), transparent 68%);
+      pointer-events: none;
+      animation: ambientPulse 11s ease-in-out infinite reverse;
+    }
+    .hero .container {
+      position: relative;
+      z-index: 2;
+    }
+    .hero .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: #A5B4FC;
+      background: rgba(79, 70, 229, 0.18);
+      border: 1px solid rgba(129, 140, 248, 0.35);
+      padding: 5px 12px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-size: 0.74rem;
+      font-weight: 700;
+      animation: fadeInUp 0.6s var(--ease-smooth) both;
+      transition: transform 0.28s var(--ease-spring), border-color 0.28s ease, box-shadow 0.28s ease;
+    }
+    .hero .eyebrow:hover {
+      transform: translateY(-2px);
+      border-color: #818CF8;
+      box-shadow: 0 4px 16px rgba(79, 70, 229, 0.35);
+    }
+    h1 {
+      max-width: 840px;
+      margin: 20px 0 18px;
+      font-size: clamp(2.35rem, 5.5vw, 4.35rem);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.04em;
+      color: var(--dark-text);
+      animation: fadeInUp 0.7s var(--ease-smooth) 0.1s both;
+    }
+    .gradient {
+      background: linear-gradient(110deg, #FFFFFF 0%, #A5B4FC 45%, #34D399 75%, #FFFFFF 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: gradientShift 7s ease infinite;
+    }
+    .hero p {
+      max-width: 720px;
+      color: var(--dark-muted);
+      font-size: 1.12rem;
+      margin: 0;
+      animation: fadeInUp 0.7s var(--ease-smooth) 0.2s both;
+    }
+    .hero strong {
+      color: var(--dark-text);
+      font-weight: 600;
+    }
+
+    /* Hero Action Buttons */
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 30px;
+      animation: fadeInUp 0.7s var(--ease-smooth) 0.3s both;
+    }
+    .btn {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.94rem;
+      cursor: pointer;
+      transition: transform 0.28s var(--ease-spring), box-shadow 0.28s var(--ease-spring), background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+    }
+    .btn::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      top: -40%;
+      bottom: -40%;
+      left: -45%;
+      width: 34%;
+      transform: translateX(-170%) skewX(-22deg);
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,.30), transparent);
+      transition: transform .65s var(--ease-smooth);
+      pointer-events: none;
+    }
+    .btn:hover::before {
+      transform: translateX(520%) skewX(-22deg);
+    }
+    .btn:active {
+      transform: translateY(0) scale(0.98);
+    }
+    .btn.primary {
+      background: var(--indigo);
+      color: #FFFFFF;
+      border: 1px solid var(--indigo);
+      box-shadow: 0 4px 14px rgba(79, 70, 229, 0.35);
+    }
+    .btn.primary:hover {
+      background: var(--indigo-hover);
+      border-color: #818CF8;
+      transform: translateY(-3px);
+      box-shadow: 0 10px 24px rgba(79, 70, 229, 0.48);
+    }
+    .hero .btn.secondary {
+      background: var(--dark-surface);
+      color: var(--dark-text);
+      border: 1px solid var(--dark-border);
+    }
+    .hero .btn.secondary:hover {
+      background: #3F3F46;
+      border-color: #818CF8;
+      transform: translateY(-3px);
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.35);
+    }
+
+    /* Light Section Secondary Buttons */
+    .btn.secondary {
+      background: var(--bg-white);
+      color: var(--text-primary);
+      border: 1px solid var(--border-medium);
+      box-shadow: var(--shadow-sm);
+    }
+    .btn.secondary:hover {
+      border-color: var(--indigo);
+      color: var(--indigo);
+      background: var(--indigo-soft);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(79, 70, 229, 0.14);
+    }
+
+    /* Dark Stat Cards inside Hero (#27272A) */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 48px;
+      max-width: 680px;
+      animation: fadeInUp 0.75s var(--ease-smooth) 0.4s both;
+    }
+    .stat {
+      background: rgba(39, 39, 42, 0.85);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--dark-border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      border-left: 3.5px solid var(--indigo);
+      transition: transform 0.32s var(--ease-spring), border-color 0.28s ease, box-shadow 0.32s var(--ease-spring), background-color 0.28s ease;
+    }
+    .stat:hover {
+      transform: translateY(-5px);
+      background: #2E2E33;
+      border-color: #6366F1;
+      box-shadow: 0 14px 28px -6px rgba(79, 70, 229, 0.35);
+    }
+    .stat:nth-child(2) {
+      border-left-color: #10B981;
+    }
+    .stat:nth-child(2):hover {
+      border-color: #10B981;
+      box-shadow: 0 14px 28px -6px rgba(16, 185, 129, 0.3);
+    }
+    .stat:nth-child(3) {
+      border-left-color: #F59E0B;
+    }
+    .stat:nth-child(3):hover {
+      border-color: #F59E0B;
+      box-shadow: 0 14px 28px -6px rgba(245, 158, 11, 0.3);
+    }
+    .stat strong {
+      display: block;
+      color: var(--dark-text);
+      font-size: 1.7rem;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 2px;
+      transition: transform 0.28s var(--ease-spring);
+    }
+    .stat:hover strong {
+      transform: scale(1.04);
+      transform-origin: left;
+    }
+    .stat span {
+      color: var(--dark-muted);
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+
+    /* ==========================================================================
+       LIGHT BODY SECTIONS (Alternating White & Warm Zinc #F4F4F5)
+       ========================================================================== */
+    section {
+      padding: 80px 0;
+      border-bottom: 1px solid var(--border-light);
+    }
+    #labs { background-color: var(--bg-white); }
+    #projects { background-color: var(--bg-zinc); }
+    #reflection { background-color: var(--bg-white); }
+    #skills { background-color: var(--bg-zinc); }
+    #resources { background-color: var(--bg-white); border-bottom: none; }
+
+    .section-head {
+      margin-bottom: 32px;
+    }
+    .section-head .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      color: var(--indigo);
+      background: var(--indigo-soft);
+      border: 1px solid var(--indigo-border);
+      padding: 4px 11px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      font-size: 0.74rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .section-head h2 {
+      margin: 4px 0 8px;
+      font-size: clamp(1.75rem, 3.6vw, 2.4rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--text-primary);
+    }
+    .section-head p {
+      color: var(--text-muted);
+      max-width: 740px;
+      margin: 0;
+      font-size: 1.02rem;
+    }
+
+    /* ==========================================================================
+       CARDS & GRIDS (Crisp 1px Zinc Border #E4E4E7 + Tactile Hover Lift)
+       ========================================================================== */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 22px;
+    }
+    .card, .member, .resource {
+      background: var(--bg-white);
+      border: 1px solid var(--border-light);
+      border-radius: 14px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.32s var(--ease-spring), box-shadow 0.32s var(--ease-spring), border-color 0.28s ease, background-color 0.28s ease;
+    }
+    /* Subtle contrast for cards inside white sections */
+    #labs .card, #labs .member, #reflection .card, #resources .resource {
+      background: #FAFAFA;
+      border-color: var(--border-light);
+    }
+    .card {
+      padding: 26px;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--indigo-border);
+      box-shadow: var(--shadow-hover);
+      background-color: var(--bg-white);
+    }
+    .card h3 {
+      margin: 0 0 10px;
+      font-size: 1.22rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      transition: color 0.25s ease;
+    }
+    .card:hover h3 {
+      color: var(--indigo);
+    }
+    .card p {
+      color: var(--text-muted);
+      margin: 8px 0;
+      font-size: 0.96rem;
+    }
+    .card strong {
+      color: var(--text-primary);
+    }
+
+    /* Technical Indigo Tags (.tag) */
+    .tag {
+      display: inline-block;
+      border: 1px solid var(--indigo-border);
+      color: var(--indigo);
+      background: var(--indigo-soft);
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      margin: 0 6px 6px 0;
+      transition: transform 0.25s var(--ease-spring), background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease;
+    }
+    .tag:hover {
+      transform: translateY(-2px) scale(1.04);
+      background: var(--indigo);
+      color: #FFFFFF;
+      border-color: var(--indigo);
+    }
+
+    /* Group Members Grid */
+    .member-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+    .member {
+      position: relative;
+      padding: 20px;
+      border-left: 3px solid transparent;
+    }
+    .member:hover {
+      transform: translateY(-4px);
+      background: var(--bg-white);
+      border-color: var(--indigo-border);
+      border-left-color: var(--indigo);
+      box-shadow: var(--shadow-hover);
+    }
+    .member strong {
+      display: block;
+      font-size: 1.02rem;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+      transition: color 0.25s ease;
+    }
+    .member:hover strong {
+      color: var(--indigo);
+    }
+    .member small {
+      display: inline-block;
+      color: var(--indigo);
+      font-weight: 700;
+      font-size: 0.8rem;
+      background: var(--indigo-soft);
+      border: 1px solid var(--indigo-border);
+      padding: 2px 8px;
+      border-radius: 6px;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+    .member:hover small {
+      background: var(--indigo);
+      color: #FFFFFF;
+    }
+    .member p {
+      color: var(--text-muted);
+      margin: 10px 0 0;
+      font-size: 0.92rem;
+    }
+    .member-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+    }
+    .member .repo-btn {
+      padding: 9px 13px;
+      font-size: .82rem;
+      border-color: var(--indigo-border);
+      color: var(--indigo);
+      background: var(--indigo-soft);
+      box-shadow: none;
+    }
+    .member .repo-btn:hover {
+      color: #fff;
+      background: var(--indigo);
+      border-color: var(--indigo);
+      box-shadow: 0 8px 18px rgba(79,70,229,.22);
+    }
+
+    /* ==========================================================================
+       VULNERABILITY FLAW CARDS WITH SEMANTIC STATUS COLORS
+       ========================================================================== */
+    .flaw-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+    .flaw-card {
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-white);
+      border: 1px solid var(--border-light);
+      border-top: 3px solid transparent;
+    }
+    .flaw-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--border-medium);
+      border-top-color: var(--risk-red);
+      box-shadow: var(--shadow-hover);
+    }
+
+    /* Red Risk Badge (.flaw-number) */
+    .flaw-number {
+      display: inline-block;
+      align-self: flex-start;
+      color: var(--risk-red);
+      background: var(--risk-bg);
+      border: 1px solid var(--risk-border);
+      padding: 3px 10px;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+      transition: transform 0.25s var(--ease-spring), background-color 0.25s ease, color 0.25s ease;
+    }
+    .flaw-card:hover .flaw-number {
+      background: var(--risk-red);
+      color: #FFFFFF;
+      border-color: var(--risk-red);
+    }
+
+    .flaw-card .card-bottom {
+      margin-top: auto;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-light);
+    }
+
+    /* Highlighted Flaw 05 Card (Indigo + Amber Accent for Fifi's Assigned Task) */
+    .flaw-card.highlight {
+      background: var(--bg-white);
+      border: 1.5px solid var(--indigo);
+      border-top: 5px solid var(--indigo);
+      box-shadow: 0 12px 28px -6px rgba(79, 70, 229, 0.16), 0 0 0 3px rgba(79, 70, 229, 0.045);
+    }
+    .flaw-card.highlight:hover {
+      transform: translateY(-6px);
+      border-color: var(--indigo-hover);
+      border-top-color: var(--indigo-hover);
+      box-shadow: 0 22px 40px -8px rgba(79, 70, 229, 0.25), 0 0 0 4px rgba(79, 70, 229, 0.07);
+    }
+    .flaw-card.highlight .btn.secondary {
+      background: var(--indigo);
+      color: #FFFFFF;
+      border-color: var(--indigo);
+      margin-top: 6px;
+    }
+    .flaw-card.highlight .btn.secondary:hover {
+      background: var(--indigo-hover);
+      border-color: var(--indigo-hover);
+    }
+
+    /* Responsive 16:9 YouTube demonstration embeds */
+    .video-embed {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      margin: 16px 0;
+      overflow: hidden;
+      border: 1px solid #3F3F46;
+      border-radius: 12px;
+      background: #09090B;
+      box-shadow: 0 8px 20px rgba(24, 24, 27, .12);
+      transition: transform .32s var(--ease-spring), border-color .28s ease, box-shadow .32s var(--ease-spring);
+    }
+    .video-embed iframe {
+      position: absolute;
+      inset: 0;
+      display: block;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+    .flaw-card:hover .video-embed {
+      transform: scale(1.012);
+      border-color: #818CF8;
+      box-shadow: 0 12px 24px rgba(24, 24, 27, .16), 0 0 0 2px rgba(79, 70, 229, .08);
+    }
+
+    /* 16:9 demonstration preview cards (ready for future YouTube embeds) */
+    .video-preview {
+      position: relative;
+      isolation: isolate;
+      aspect-ratio: 16 / 9;
+      width: 100%;
+      min-height: 168px;
+      margin: 16px 0;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      border: 1px solid #3F3F46;
+      border-radius: 12px;
+      color: #FAFAFA;
+      text-align: center;
+      background:
+        radial-gradient(ellipse at 50% 110%, rgba(79,70,229,.30), transparent 56%),
+        linear-gradient(135deg, #09090B 0%, #18181B 52%, #27272A 100%);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.06);
+      transition: transform .32s var(--ease-spring), border-color .28s ease, box-shadow .32s var(--ease-spring);
+    }
+    .video-preview::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      opacity: .48;
+      background-image:
+        linear-gradient(rgba(161,161,170,.10) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(161,161,170,.10) 1px, transparent 1px);
+      background-size: 22px 22px;
+      mask-image: linear-gradient(to bottom, black, transparent 92%);
+    }
+    .video-preview::after {
+      content: "< secure.demo />   //  LIVE WALKTHROUGH";
+      position: absolute;
+      top: 13px;
+      left: 15px;
+      color: rgba(196,181,253,.58);
+      font: 600 .64rem/1.2 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      letter-spacing: .08em;
+    }
+    .flaw-card:hover .video-preview {
+      transform: scale(1.012);
+      border-color: #818CF8;
+      box-shadow: 0 12px 24px rgba(24,24,27,.16), 0 0 0 2px rgba(79,70,229,.08);
+    }
+    .video-preview-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 9px;
+      width: 100%;
+      padding: 30px 18px 16px;
+    }
+    .play-button {
+      width: 52px;
+      height: 52px;
+      display: grid;
+      place-items: center;
+      padding-left: 3px;
+      border: 1px solid rgba(255,255,255,.35);
+      border-radius: 50%;
+      color: #fff;
+      background: linear-gradient(145deg, #6366F1, #4F46E5);
+      box-shadow: 0 0 0 7px rgba(99,102,241,.13), 0 8px 24px rgba(79,70,229,.35);
+      font-size: 1.15rem;
+      line-height: 1;
+      transition: transform .28s var(--ease-spring), box-shadow .28s ease;
+    }
+    .flaw-card:hover .play-button {
+      transform: scale(1.09);
+      box-shadow: 0 0 0 10px rgba(99,102,241,.16), 0 10px 28px rgba(79,70,229,.42);
+    }
+    .video-kicker {
+      color: #A5B4FC;
+      font-size: .66rem;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+    .video-label {
+      color: #F4F4F5;
+      font-size: clamp(.77rem, 1.5vw, .9rem);
+      font-weight: 650;
+      line-height: 1.4;
+    }
+
+    /* Emerald Green Remediation / Reflection Callout Box (.reflection) */
+    .reflection {
+      border-left: 3.5px solid var(--secure-green);
+      background: var(--secure-bg);
+      border-top: 1px solid var(--secure-border);
+      border-right: 1px solid var(--secure-border);
+      border-bottom: 1px solid var(--secure-border);
+      padding: 12px 14px;
+      border-radius: 0 10px 10px 0;
+      margin: 12px 0 16px !important;
+      font-size: 0.91rem;
+      color: var(--text-primary) !important;
+      transition: transform 0.28s var(--ease-spring), border-left-width 0.25s ease, box-shadow 0.28s ease;
+    }
+    .flaw-card:hover .reflection {
+      border-left-width: 5px;
+      box-shadow: 0 4px 12px rgba(5, 150, 105, 0.1);
+    }
+    .reflection strong {
+      color: var(--secure-dark);
+    }
+
+    /* ==========================================================================
+       SKILLS & RESOURCES
+       ========================================================================== */
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .skill {
+      padding: 10px 16px;
+      border-radius: 10px;
+      background: var(--bg-white);
+      border: 1px solid var(--border-medium);
+      color: var(--text-primary);
+      font-size: 0.92rem;
+      font-weight: 500;
+      box-shadow: var(--shadow-sm);
+      cursor: default;
+      transition: transform 0.28s var(--ease-spring), background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease, box-shadow 0.28s ease;
+    }
+    .skill:hover {
+      border-color: var(--indigo);
+      color: #FFFFFF;
+      background: var(--indigo);
+      transform: translateY(-4px) scale(1.03);
+      box-shadow: 0 10px 20px -4px rgba(79, 70, 229, 0.35);
+    }
+
+    .resource-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+    .resource {
+      padding: 20px;
+      border-left: 3px solid transparent;
+    }
+    .resource:hover {
+      transform: translateY(-4px);
+      background: var(--bg-white);
+      border-color: var(--indigo-border);
+      border-left-color: var(--indigo);
+      box-shadow: var(--shadow-hover);
+    }
+    .resource strong {
+      color: var(--text-primary);
+      font-size: 1rem;
+      transition: color 0.25s ease;
+    }
+    .resource:hover strong {
+      color: var(--indigo);
+    }
+    .resource p {
+      color: var(--text-muted);
+      margin: 6px 0 0;
+      font-size: 0.92rem;
+    }
+    .resource a {
+      display: inline-block;
+      color: var(--indigo);
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .resource a:hover {
+      text-decoration: underline;
+      color: var(--indigo-hover);
+      transform: translateX(3px);
+    }
+    .reference-entry p {
+      overflow-wrap: anywhere;
+    }
+    .reference-entry p + p {
+      margin-top: 10px;
+    }
+
+    /* ==========================================================================
+       SCROLL REVEAL UTILITY CLASSES
+       ========================================================================== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.65s var(--ease-smooth), transform 0.65s var(--ease-smooth);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .card.reveal.is-visible:hover,
+    .member.reveal.is-visible:hover,
+    .resource.reveal.is-visible:hover {
+      transform: translateY(-5px);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+      .reveal { opacity: 1; transform: none; }
+    }
+
+    /* ==========================================================================
+       FOOTER
+       ========================================================================== */
+    footer {
+      padding: 32px 0;
+      background: var(--dark-bg);
+      border-top: 1px solid var(--dark-surface);
+      color: var(--dark-muted);
+      font-size: 0.9rem;
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    code {
+      color: var(--indigo);
+      background: var(--indigo-soft);
+      padding: 2px 6px;
+      border-radius: 5px;
+    }
+
+    /* ==========================================================================
+       RESPONSIVE BREAKPOINTS
+       ========================================================================== */
+    @media (max-width: 760px) {
+      .nav {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 14px 0;
+        gap: 10px;
+      }
+      .nav-links { gap: 6px; }
+      .hero { padding: 60px 0 54px; }
+      .two-col, .flaw-grid, .member-grid, .resource-list { grid-template-columns: 1fr; }
+      .stats { grid-template-columns: 1fr; max-width: 100%; }
+      section { padding: 56px 0; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container nav">
+      <a class="brand" href="#home" aria-label="GovE-Citizen portfolio home">GOV<span>E</span> / SECURITY</a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#home">Home</a>
+        <a href="#labs">Labs</a>
+        <a href="#projects">Projects</a>
+        <a href="#reflection">Reflection</a>
+        <a href="#skills">Skills</a>
+        <a href="#resources">Resources</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO SECTION -->
+    <section class="hero" id="home">
+      <div class="container">
+        <div class="eyebrow">Secure Programming e-Portfolio · Semester 1 2026/2027</div>
+        <h1>Securing digital services.<br><span class="gradient">Protecting citizen trust.</span></h1>
+        <p>
+          A group e-Portfolio documenting the security analysis and remediation of
+          <strong>GovE-Citizen Digital Identity &amp; Public Services Portal</strong>.
+          The case study examines six application security flaws and demonstrates practical
+          improvements to strengthen confidentiality, integrity and access control.
+        </p>
+        <div class="actions">
+          <a class="btn primary" href="#projects">Explore the case study ↓</a>
+          <a class="btn secondary" href="https://github.com/fifi-natasha/gove-citizen-security" target="_blank" rel="noopener">Fifi's code repository ↗</a>
+        </div>
+        <div class="stats" aria-label="Project overview">
+          <div class="stat"><strong>06</strong><span>Security flaws analysed</span></div>
+          <div class="stat"><strong>04</strong><span>Group members</span></div>
+          <div class="stat"><strong>100%</strong><span>Total group contribution</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 01: GROUP INFORMATION (Pure White Background) -->
+    <section id="labs">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">01 / Group information</div>
+          <h2>About this portfolio</h2>
+          <p>This portfolio presents the group's work for the Secure Programming case study, including vulnerability analysis, secure coding improvements, evidence and reflections.</p>
+        </div>
+        <div class="two-col">
+          <article class="card">
+            <h3>Project scenario</h3>
+            <p>GovE-Citizen is an e-government platform that provides digital services such as tax filing, business licence renewal and civil registration. The platform uses Enterprise Java Middleware to process XML and JSON data.</p>
+            <p>The case study identifies six security weaknesses that could expose sensitive citizen information or enable unauthorised access. The group analyses each flaw, explains its root cause and impact, and proposes suitable mitigation measures.</p>
+            <div style="margin-top:16px">
+              <span class="tag">Web Application Security</span>
+              <span class="tag">Secure Coding</span>
+              <span class="tag">OWASP</span>
+            </div>
+          </article>
+          <article class="card">
+            <h3>Course &amp; supervision</h3>
+            <p><strong>Course:</strong> TTTN3133 – Secure Programming</p>
+            <p><strong>Semester:</strong> Semester 1, Session 2026/2027</p>
+            <p><strong>Group:</strong> Group Six (6)</p>
+            <p><strong>Lab Instructor:</strong> Ts Dr Nur Hanis Sabrina</p>
+            <p><strong>Programme:</strong> Computer Science (Network Technology)</p>
+          </article>
+        </div>
+
+        <div style="height:32px"></div>
+        <div class="section-head" style="margin-bottom: 20px;">
+          <h3 style="font-size: 1.45rem; margin: 0 0 6px;">Group members</h3>
+          <p>Each member contributes 25% to the project.</p>
+        </div>
+        <div class="member-grid">
+          <article class="member">
+            <strong>Nurul Syazanisa Binti Mohd Shah</strong>
+            <small>A209716 · 25%</small>
+            <p>Responsible for the cover page, group members section, Introduction and Analysis, and Flaw 1 (XXE Injection).</p>
+            <div class="member-actions"><a class="btn repo-btn" href="#" onclick="return false;">GitHub Repository ↗</a></div>
+          </article>
+          <article class="member">
+            <strong>Anis Maisara Binti Aizad Firdaus</strong>
+            <small>A211420 · 25%</small>
+            <p>Responsible for Flaw 2 (Path Traversal) and Flaw 3 (Blind SQL Injection).</p>
+            <div class="member-actions"><a class="btn repo-btn" href="https://github.com/anismaisaraaa-jpg/gove-citizen-security" target="_blank" rel="noopener">GitHub Repository ↗</a></div>
+          </article>
+          <article class="member">
+            <strong>Fifi Natasha Zulhelmy</strong>
+            <small>A211371 · 25%</small>
+            <p>Responsible for Flaw 4 (Privilege Escalation / BOLA) and Flaw 5 (Plaintext HTTP &amp; No TLS).</p>
+            <div class="member-actions"><a class="btn repo-btn" href="https://github.com/fifi-natasha/gove-citizen-security" target="_blank" rel="noopener">GitHub Repository ↗</a></div>
+          </article>
+          <article class="member">
+            <strong>Sharlis Hanisya Binti Shah Rizan</strong>
+            <small>A214515 · 25%</small>
+            <p>Responsible for Flaw 6 (Insecure PII Logging), AI Usage Transparency, References coordination, and Appendix &amp; Timeline.</p>
+            <div class="member-actions"><a class="btn repo-btn" href="#" onclick="return false;">GitHub Repository ↗</a></div>
+          </article>
+        </div>
+
+        <div style="height:22px"></div>
+        <article class="card">
+          <h3>Task allocation summary</h3>
+          <p><strong>Member 1:</strong> Cover Page &amp; Group Members; Introduction and Analysis; Flaw 1.</p>
+          <p><strong>Member 2:</strong> Flaw 2 and Flaw 3.</p>
+          <p><strong>Member 3:</strong> Flaw 4 and Flaw 5.</p>
+          <p><strong>Member 4:</strong> Flaw 6; AI Usage Transparency; Appendix &amp; Timeline; coordinates the References section with contributions from all members.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 02: SECURITY PROJECT (Cool Mist Background) -->
+    <section id="projects">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">02 / Security project</div>
+          <h2>GovE-Citizen: vulnerability analysis &amp; remediation</h2>
+          <p>Six flaws are covered in the case study. Each card includes a demonstration preview for the live exploit and remediation walkthrough.</p>
+        </div>
+        <div class="flaw-grid">
+          <article class="card flaw-card">
+            <div class="flaw-number">Flaw 01</div>
+            <h3>XXE Injection in XML Forms</h3>
+            <p>The XML parser allowed external entity declarations to be processed. The remediation disables DTD declarations and external entity access, enables secure parser settings and validates uploaded XML documents.</p>
+            <div class="video-preview" role="img" aria-label="Flaw 01 Demonstration · Live Exploit &amp; Patch Walkthrough"><div class="video-preview-content"><span class="play-button" aria-hidden="true">▶</span><span class="video-kicker">GovE-Citizen · Secure Programming</span><span class="video-label">Flaw 01 Demonstration · Live Exploit &amp; Patch Walkthrough</span></div></div>
+            <p class="reflection"><strong>Reflection:</strong> This flaw demonstrates why XML parsers must be configured securely rather than relying on default settings. Disabling external entity processing helps prevent unauthorised access to server resources.</p>
+            <div class="card-bottom"><span class="tag">XML Security</span><span class="tag">Input Handling</span></div>
+          </article>
+
+          <article class="card flaw-card">
+            <div class="flaw-number">Flaw 02</div>
+            <h3>Path Traversal in Document Download</h3>
+            <p>The document download function accepted a user-controlled file path without sufficient validation. The secure implementation resolves the requested path and ensures that the file remains inside the authorised document directory.</p>
+            <div class="video-preview" role="img" aria-label="Flaw 02 Demonstration · Live Exploit &amp; Patch Walkthrough"><div class="video-preview-content"><span class="play-button" aria-hidden="true">▶</span><span class="video-kicker">GovE-Citizen · Secure Programming</span><span class="video-label">Flaw 02 Demonstration · Live Exploit &amp; Patch Walkthrough</span></div></div>
+            <p class="reflection"><strong>Reflection:</strong> I learned that validating a filename alone is not enough to protect file access. Canonicalising the path and checking its final location helps prevent access outside the permitted directory.</p>
+            <div class="card-bottom"><span class="tag">Path Validation</span><span class="tag">File Access Control</span></div>
+          </article>
+
+          <article class="card flaw-card">
+            <div class="flaw-number">Flaw 03</div>
+            <h3>Blind SQL Injection in Citizen Status</h3>
+            <p>User input was inserted directly into a dynamic SQL query. The improved implementation uses Prepared Statements, parameterized queries, input validation and secure error handling.</p>
+            <div class="video-preview" role="img" aria-label="Flaw 03 Demonstration · Live Exploit &amp; Patch Walkthrough"><div class="video-preview-content"><span class="play-button" aria-hidden="true">▶</span><span class="video-kicker">GovE-Citizen · Secure Programming</span><span class="video-label">Flaw 03 Demonstration · Live Exploit &amp; Patch Walkthrough</span></div></div>
+            <p class="reflection"><strong>Reflection:</strong> This case highlights the importance of separating SQL commands from user-supplied values. Prepared Statements reduce the risk of malicious input changing the structure of a database query.</p>
+            <div class="card-bottom"><span class="tag">SQL Injection</span><span class="tag">Prepared Statements</span></div>
+          </article>
+
+          <article class="card flaw-card">
+            <div class="flaw-number">Flaw 04</div>
+            <h3>Privilege Escalation (BOLA)</h3>
+            <p>The role-update endpoint did not properly verify administrator privileges on the server side. The secure approach restricts role updates to authenticated users with the ADMIN role and applies role-based access control.</p>
+            <div class="video-embed">
+              <iframe src="https://www.youtube.com/embed/WYOnI9y7T7w" title="Flaw 04 Demonstration – Privilege Escalation (BOLA)" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+            </div>
+            <p class="reflection"><strong>Reflection:</strong> Authentication by itself does not guarantee that a user is authorised to perform every action. Server-side role checks are necessary to protect administrative functions and user data.</p>
+            <div class="card-bottom"><span class="tag">BOLA</span><span class="tag">RBAC</span></div>
+          </article>
+
+          <!-- Highlighted Card with Warm Amber Accent -->
+          <article class="card flaw-card highlight">
+            <div class="flaw-number">Flaw 05</div>
+            <h3>Plaintext HTTP and No TLS</h3>
+            <p>The login endpoint transmitted usernames and passwords over an unencrypted HTTP connection. The secure configuration enables HTTPS with TLS so data exchanged between the citizen and server is encrypted in transit.</p>
+            <div class="video-embed">
+              <iframe src="https://www.youtube.com/embed/E3kpGrCvD1k" title="Flaw 05 Demonstration – Plaintext HTTP and No TLS" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+            </div>
+            <p class="reflection"><strong>Reflection:</strong> Through this task, I learned that sensitive information must be protected while it travels across a network. Enforcing HTTPS and using TLS helps prevent attackers from reading login credentials through packet sniffing or intercepting communication.</p>
+            <div class="card-bottom">
+              <span class="tag">HTTPS</span><span class="tag">TLS 1.2 / 1.3</span><span class="tag">MITM Prevention</span>
+              <div style="margin-top: 8px;">
+                <a class="btn secondary" href="https://github.com/fifi-natasha/gove-citizen-security" target="_blank" rel="noopener">View my source code ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card flaw-card">
+            <div class="flaw-number">Flaw 06</div>
+            <h3>Insecure PII Logging</h3>
+            <p>The logging service recorded sensitive citizen information, including National ID numbers and income figures, in cleartext. Mitigations include avoiding sensitive log data, masking values, using correlation IDs and restricting log access.</p>
+            <div class="video-preview" role="img" aria-label="Flaw 06 Demonstration · Live Exploit &amp; Patch Walkthrough"><div class="video-preview-content"><span class="play-button" aria-hidden="true">▶</span><span class="video-kicker">GovE-Citizen · Secure Programming</span><span class="video-label">Flaw 06 Demonstration · Live Exploit &amp; Patch Walkthrough</span></div></div>
+            <p class="reflection"><strong>Reflection:</strong> This flaw shows that sensitive information can be exposed through operational records as well as application responses. Logs should contain only necessary information and must be protected with suitable access controls.</p>
+            <div class="card-bottom"><span class="tag">PII Protection</span><span class="tag">Log Masking</span></div>
+          </article>
+        </div>
+
+        <div class="actions" style="margin-top:28px">
+          <a class="btn primary" href="https://github.com/fifi-natasha/gove-citizen-eportfolio" target="_blank" rel="noopener">Group e-Portfolio repository ↗</a>
+          <a class="btn secondary" href="https://github.com/fifi-natasha/gove-citizen-security" target="_blank" rel="noopener">Individual code repository ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 03: REFLECTION (Pure White Background) -->
+    <section id="reflection">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">03 / Learning journey</div>
+          <h2>Reflection</h2>
+        </div>
+        <article class="card" style="border-left: 4px solid var(--indigo);">
+          <p style="font-size: 1.02rem; line-height: 1.75; color: var(--text-primary); margin: 0;">
+            Completing this Secure Programming project improved my understanding of common web application vulnerabilities and the importance of applying secure coding practices. My main contribution focused on Plaintext HTTP and the absence of TLS, where I learned how unencrypted communication can expose login credentials and why HTTPS should be enforced. I also gained practical experience in documenting vulnerabilities, explaining their impacts and presenting secure configurations clearly. Overall, this project strengthened my awareness of protecting user information and building more secure digital services.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 04: SKILLS & TECHNOLOGY (Cool Mist Background) -->
+    <section id="skills">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">04 / Technical capabilities</div>
+          <h2>Skills &amp; technology</h2>
+          <p>Topics and technologies covered in this case study.</p>
+        </div>
+        <div class="skills">
+          <span class="skill">Secure Programming</span>
+          <span class="skill">Web Application Security</span>
+          <span class="skill">HTTP &amp; HTTPS</span>
+          <span class="skill">TLS / SSL</span>
+          <span class="skill">Java</span>
+          <span class="skill">Spring Security</span>
+          <span class="skill">SQL Injection Prevention</span>
+          <span class="skill">XML Security</span>
+          <span class="skill">Input Validation</span>
+          <span class="skill">Role-Based Access Control</span>
+          <span class="skill">PII Protection</span>
+          <span class="skill">Git &amp; GitHub</span>
+          <span class="skill">HTML5</span>
+          <span class="skill">CSS</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 05: RESOURCES (Pure White Background) -->
+    <section id="resources">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">05 / References &amp; acknowledgement</div>
+          <h2>Resources</h2>
+          <p>Reference materials and tools used during the project.</p>
+        </div>
+        <div class="section-head" style="margin: 8px 0 18px;">
+          <h3 style="font-size: 1.35rem; margin: 0 0 6px;">References from Case Study 4</h3>
+        </div>
+        <div class="resource-list">
+          <article class="resource reference-entry">
+            <strong>Code With Ease – By Varsha (2024, August 19)</strong>
+            <p>How to Mask Sensitive Data in Spring Boot with Log4j2 | Log Masking | Data Masking Using Spring Boot [Video]. YouTube.</p>
+            <p><a href="https://www.youtube.com/watch?v=FAs12zieuEA" target="_blank" rel="noopener">Watch reference video ↗</a></p>
+          </article>
+          <article class="resource reference-entry">
+            <strong>Deep Developer (2026, January 7)</strong>
+            <p>Path Traversal Vulnerability Explained | Directory Traversal Attack with Real Examples [Video]. YouTube.</p>
+            <p><a href="https://www.youtube.com/watch?v=Mi4axwbNH1g" target="_blank" rel="noopener">Watch reference video ↗</a></p>
+          </article>
+          <article class="resource reference-entry">
+            <strong>OWASP Foundation (2023)</strong>
+            <p>OWASP Top Ten Web Application Security Risks.</p>
+            <p><a href="https://owasp.org/Top10/" target="_blank" rel="noopener">Open OWASP Top 10 ↗</a></p>
+          </article>
+          <article class="resource reference-entry">
+            <strong>OWASP Foundation (n.d.)</strong>
+            <p>Logging Cheat Sheet.</p>
+            <p><a href="https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html" target="_blank" rel="noopener">Open Logging Cheat Sheet ↗</a></p>
+          </article>
+          <article class="resource reference-entry">
+            <strong>OWASP Foundation (n.d.)</strong>
+            <p>Transport Layer Security (TLS) Cheat Sheet.</p>
+            <p><a href="https://cheatsheetseries.owasp.org/cheatsheets/Transport_Layer_Security_Cheat_Sheet.html" target="_blank" rel="noopener">Open TLS Cheat Sheet ↗</a></p>
+          </article>
+          <article class="resource reference-entry">
+            <strong>PortSwigger (2023, August 18)</strong>
+            <p>Testing for privilege escalation using Burp Suite [Video]. YouTube.</p>
+            <p><a href="https://www.youtube.com/watch?v=uCkx330mOqc" target="_blank" rel="noopener">Watch reference video ↗</a></p>
+          </article>
+          <article class="resource reference-entry">
+            <strong>S4viSinFiltro (2022, October 13)</strong>
+            <p>XML External Entity (XXE) Injection – Explicado desde Cero [Video]. YouTube.</p>
+            <p><a href="https://www.youtube.com/watch?v=UfILDa_qStQ" target="_blank" rel="noopener">Watch reference video ↗</a></p>
+          </article>
+          <article class="resource reference-entry">
+            <strong>Technical Milestone (2026, May 29)</strong>
+            <p>HTTP vs HTTPS – I Captured My Own Password with Wireshark [Video]. YouTube.</p>
+            <p><a href="https://www.youtube.com/watch?v=JQP3nOPKSvw" target="_blank" rel="noopener">Watch reference video ↗</a></p>
+          </article>
+          <article class="resource reference-entry">
+            <strong>z3nsh3ll (2024, March 28)</strong>
+            <p>SQL Injection – Blind SQL Injection With Time Delays [Video]. YouTube.</p>
+            <p><a href="https://www.youtube.com/watch?v=81kv9v1O9tQ" target="_blank" rel="noopener">Watch reference video ↗</a></p>
+          </article>
+          <article class="resource">
+            <strong>GitHub Pages</strong>
+            <p><a href="https://docs.github.com/en/pages" target="_blank" rel="noopener">GitHub Pages documentation ↗</a></p>
+          </article>
+          <article class="resource">
+            <strong>Development tools</strong>
+            <p>Java, Spring Security configuration, HTML5, CSS and GitHub.</p>
+          </article>
+          <article class="resource" style="grid-column: 1 / -1;">
+            <strong>References – shared responsibility</strong>
+            <p>All group members contribute relevant references for their assigned sections. Member 4 coordinates and compiles the complete reference list.</p>
+          </article>
+          <article class="resource" style="grid-column: 1 / -1;">
+            <strong>AI usage transparency</strong>
+            <p>During the preparation of this project report, source code examples and presentation materials for the Secure Programming e-Portfolio, generative AI tools such as Gemini were used ethically as assistive aids under human supervision. AI assistance covered structuring report sections, drafting illustrative diagrams and Java code examples, formatting APA references, and organising the final review checklist. All AI-generated explanations, vulnerability mappings, code snippets and reference entries were manually reviewed, tested and verified by Group Six against the Case Study 4 (GovE-Citizen) specifications and course requirements before final submission.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© 2026 · Group Six (Nurul Syazanisa, Anis Maisara, Fifi Natasha, Sharlis Hanisya)</span>
+      <span>GovE-Citizen · Secure Programming e-Portfolio</span>
+    </div>
+  </footer>
+
+  <!-- Lightweight Scroll-Reveal Script with Staggered Delay & Graceful Fallback -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      try {
+        const revealTargets = document.querySelectorAll(
+          '.section-head, .card, .member, .resource, .skill'
+        );
+
+        // Apply initial hidden state only when IntersectionObserver is supported
+        if ('IntersectionObserver' in window) {
+          revealTargets.forEach((el, index) => {
+            el.classList.add('reveal');
+            // Subtle stagger for grid siblings
+            const siblingIndex = Array.from(el.parentElement.children).indexOf(el);
+            el.style.transitionDelay = `${Math.min(siblingIndex * 55, 280)}ms`;
+          });
+
+          const observer = new IntersectionObserver(
+            (entries, obs) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                  entry.target.classList.add('is-visible');
+                  // Reset inline transitionDelay after entrance so hover remains instantaneous
+                  setTimeout(() => {
+                    entry.target.style.transitionDelay = '0ms';
+                  }, 700);
+                  obs.unobserve(entry.target);
+                }
+              });
+            },
+            { threshold: 0.08, rootMargin: '0px 0px -30px 0px' }
+          );
+
+          revealTargets.forEach((el) => observer.observe(el));
+        }
+      } catch (err) {
+        // Fallback: ensure all elements remain visible if any script error occurs
+        document.querySelectorAll('.reveal').forEach((el) => el.classList.add('is-visible'));
+      }
+    });
+  </script>
+</body>
+</html>
