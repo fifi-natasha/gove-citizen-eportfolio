@@ -1088,7 +1088,14 @@
             <div class="flaw-number">Flaw 01</div>
             <h3>XXE Injection in XML Forms</h3>
             <p>The XML parser allowed external entity declarations to be processed. The remediation disables DTD declarations and external entity access, enables secure parser settings and validates uploaded XML documents.</p>
-            <div class="video-preview" role="img" aria-label="Flaw 01 Demonstration · Live Exploit &amp; Patch Walkthrough"><div class="video-preview-content"><span class="play-button" aria-hidden="true">▶</span><span class="video-kicker">GovE-Citizen · Secure Programming</span><span class="video-label">Flaw 01 Demonstration · Live Exploit &amp; Patch Walkthrough</span></div></div>
+            <div class="video-embed">
+    <iframe
+        src="https://www.youtube.com/embed/UfILDa_qStQ"
+        title="Flaw 01 - XXE Injection"
+        loading="lazy"
+        allowfullscreen>
+    </iframe>
+</div>
             <p class="reflection"><strong>Reflection:</strong> This flaw demonstrates why XML parsers must be configured securely rather than relying on default settings. Disabling external entity processing helps prevent unauthorised access to server resources.</p>
             <div class="card-bottom"><span class="tag">XML Security</span><span class="tag">Input Handling</span></div>
           </article>
@@ -1097,7 +1104,14 @@
             <div class="flaw-number">Flaw 02</div>
             <h3>Path Traversal in Document Download</h3>
             <p>The document download function accepted a user-controlled file path without sufficient validation. The secure implementation resolves the requested path and ensures that the file remains inside the authorised document directory.</p>
-            <div class="video-preview" role="img" aria-label="Flaw 02 Demonstration · Live Exploit &amp; Patch Walkthrough"><div class="video-preview-content"><span class="play-button" aria-hidden="true">▶</span><span class="video-kicker">GovE-Citizen · Secure Programming</span><span class="video-label">Flaw 02 Demonstration · Live Exploit &amp; Patch Walkthrough</span></div></div>
+            <div class="video-embed">
+    <iframe
+        src="https://www.youtube.com/embed/Mi4axwbNH1g"
+        title="Flaw 02 - Path Traversal"
+        loading="lazy"
+        allowfullscreen>
+    </iframe>
+</div>
             <p class="reflection"><strong>Reflection:</strong> I learned that validating a filename alone is not enough to protect file access. Canonicalising the path and checking its final location helps prevent access outside the permitted directory.</p>
             <div class="card-bottom"><span class="tag">Path Validation</span><span class="tag">File Access Control</span></div>
           </article>
@@ -1106,7 +1120,14 @@
             <div class="flaw-number">Flaw 03</div>
             <h3>Blind SQL Injection in Citizen Status</h3>
             <p>User input was inserted directly into a dynamic SQL query. The improved implementation uses Prepared Statements, parameterized queries, input validation and secure error handling.</p>
-            <div class="video-preview" role="img" aria-label="Flaw 03 Demonstration · Live Exploit &amp; Patch Walkthrough"><div class="video-preview-content"><span class="play-button" aria-hidden="true">▶</span><span class="video-kicker">GovE-Citizen · Secure Programming</span><span class="video-label">Flaw 03 Demonstration · Live Exploit &amp; Patch Walkthrough</span></div></div>
+            <div class="video-embed">
+    <iframe
+        src="https://www.youtube.com/embed/81kv9v1O9tQ"
+        title="Flaw 03 - Blind SQL Injection"
+        loading="lazy"
+        allowfullscreen>
+    </iframe>
+</div>
             <p class="reflection"><strong>Reflection:</strong> This case highlights the importance of separating SQL commands from user-supplied values. Prepared Statements reduce the risk of malicious input changing the structure of a database query.</p>
             <div class="card-bottom"><span class="tag">SQL Injection</span><span class="tag">Prepared Statements</span></div>
           </article>
